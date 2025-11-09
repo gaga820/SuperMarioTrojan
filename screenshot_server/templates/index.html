@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>All Screenshots</title>
+    <!-- Auto-refresh page every 30 seconds -->
+    <meta http-equiv="refresh" content="30">
+</head>
+<body>
+    <h1>All Screenshots</h1>
+    {% if screenshots %}
+        {% for screenshot in screenshots %}
+            <div style="margin-bottom:20px;">
+                <img src="{{ screenshot }}" alt="Screenshot" style="max-width:600px;">
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>No screenshots uploaded yet.</p>
+    {% endif %}
+</body>
+</html>
