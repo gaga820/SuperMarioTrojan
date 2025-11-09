@@ -3,6 +3,7 @@ __author__ = 'marble_xu'
 import os
 import pygame as pg
 from abc import ABC, abstractmethod
+from . import pypaths
 
 keybinding = {
     'action':pg.K_s,
@@ -93,7 +94,8 @@ def load_all_gfx(directory, colorkey=(255,0,255), accept=('.png', '.jpg', '.bmp'
     for pic in os.listdir(directory):
         name, ext = os.path.splitext(pic)
         if ext.lower() in accept:
-            img = pg.image.load(os.path.join(directory, pic))
+            img = pg.image.load(pypaths.resource_path(os.path.join(directory, pic)))
+            #img = pg.image.load(os.path.join(directory, pic))
             if img.get_alpha():
                 img = img.convert_alpha()
             else:

@@ -6,6 +6,7 @@ import pygame as pg
 from .. import setup, tools
 from .. import constants as c
 from ..components import powerup
+from .. import pypaths
 
 class Player(pg.sprite.Sprite):
     def __init__(self, player_name):
@@ -41,7 +42,7 @@ class Player(pg.sprite.Sprite):
 
     def load_data(self):
         player_file = str(self.player_name) + '.json'
-        file_path = os.path.join('source', 'data', 'player', player_file)
+        file_path = pypaths.resource_path(os.path.join('source', 'data', 'player', player_file))
         f = open(file_path)
         self.player_data = json.load(f)
 

@@ -6,6 +6,7 @@ import pygame as pg
 from .. import setup, tools
 from .. import constants as c
 from ..components import info, stuff, player, brick, box, enemy, powerup, coin
+from .. import pypaths
 
 
 class Level(tools.State):
@@ -39,7 +40,8 @@ class Level(tools.State):
 
     def load_map(self):
         map_file = 'level_' + str(self.game_info[c.LEVEL_NUM]) + '.json'
-        file_path = os.path.join('source', 'data', 'maps', map_file)
+        file_path = pypaths.resource_path(os.path.join('source', 'data', 'maps', map_file))
+        #file_path = os.path.join('source', 'data', 'maps', map_file)
         f = open(file_path)
         self.map_data = json.load(f)
         f.close()
